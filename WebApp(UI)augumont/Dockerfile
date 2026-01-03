@@ -1,15 +1,18 @@
-FROM mcr.microsoft.com/dotnet/aspnet:7.0 AS base
-WORKDIR /app
-EXPOSE 8080
-
+# ================= BUILD STAGE =================
 FROM mcr.microsoft.com/dotnet/sdk:7.0 AS build
-WORKDIR /src
+WORKDIR /app
+
 COPY . .
 RUN dotnet restore
-RUN dotnet publish -c Release -o /app/publish
+RUN dotnet publish -c Release -o out
 
-FROM base AS final
+# ================= RUNTIME STAGE =================
+FROM mcr.microsoft.com/dotnet/aspnet:7.0
 WORKDIR /app
-COPY --from=build /app/publish .
-ENV ASPNETCORE_URLS=http://+:8080
+
+COPY --from=build /app/out .
+
+EXPOSE 10000
+ENV ASPNETCORE_URLS=http://0.0.0.0:10000
+
 ENTRYPOINT ["dotnet", "WebApp(UI)augumont.dll"]

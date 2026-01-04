@@ -1,0 +1,81 @@
+.login-bg {
+  width: 100%;
+  height: 100vh;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.input-box {
+  width: 400px;
+  height: 50px;
+  border-radius: 12px;
+  border: white;
+  font-size: 20px;
+  padding-left: 18px;
+  position: absolute;
+  background: transparent;
+  color: black;
+  outline: none;
+}
+
+#nameBox {
+  top: 132px;
+  left: 550px;
+}
+
+#mobileBox {
+  top: 198px;
+  left: 550px;
+}
+
+#otpBox {
+  top: 264px;
+  left: 550px;
+}
+
+.btn {
+  width: 170px;
+  height: 50px;
+  font-size: 22px;
+  font-weight: bold;
+  color: white;
+  border-radius: 15px;
+  text-decoration: none;
+  text-align: center;
+  padding-top: 12px;
+  position: absolute;
+  border: none;
+  cursor: pointer;
+}
+
+.exit-btn {
+  background: red;
+  left: 30px;
+  bottom: 100px;
+}
+
+.back-btn {
+  background: teal;
+  left: 30px;
+  bottom: 25px;
+}
+
+.next-btn {
+  background: orange;
+  right: 45px;
+  bottom: 25px;
+}
+
+.send-btn {
+  position: absolute;
+  top: 260px;
+  left: 980px;
+  background: black;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+}
+
